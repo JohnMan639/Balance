@@ -1,0 +1,2 @@
+# Balance
+Personal budgeting app
