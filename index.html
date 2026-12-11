@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aRkwtj2kGAAZn+mdxB7gMPadJCjukKo2h7D7oo0NEKw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Balance 4.4</title><style>*{box-sizing:border-box}body{background:#111315;color:#eee;font:16px -apple-system,BlinkMacSystemFont,sans-serif;margin:auto;max-width:600px;padding:24px 20px 120px}h1{letter-spacing:-2px;margin:0}h2{font-size:20px}small,label{color:#aab5af}section,.tile{background:#202428;border-radius:18px;padding:18px;margin:12px 0}button,input,select{font:inherit;border-radius:12px;padding:12px;border:1px solid #41484b;color:inherit;background:#30363a;width:100%;margin:5px 0}button{cursor:pointer}button.primary,#fab{background:#a8d9b9;color:#102018;font-weight:700;border:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row input{width:105px}.row button{width:auto}progress{width:100%;accent-color:#a8d9b9;height:8px}nav{display:flex;gap:8px;margin:24px 0}nav button.active{background:#a8d9b9;color:#102018}#fab{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:max(22px,calc((100vw - 560px)/2));width:60px;height:60px;border-radius:50%;font-size:32px;box-shadow:0 5px 25px #0008}dialog{background:#202428;color:#eee;border:1px solid #41484b;border-radius:22px;width:min(92vw,480px);max-height:85vh;overflow:auto;padding:22px}dialog::backdrop{background:#000a}.big{font-size:40px;letter-spacing:-1.5px;margin:8px 0;color:#a8d9b9}.muted{color:#a8d9b9}.outline{background:transparent;border:1px dashed #69766e} [hidden]{display:none!important}nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#111315ed;backdrop-filter:blur(16px);transition:transform .24s ease;gap:5px}nav button{font-size:13px;padding:12px 4px}nav.hide{transform:translate(-50%,110%)}#fab{bottom:calc(82px + env(safe-area-inset-bottom));z-index:6;transition:bottom .24s ease,background .2s,color .2s,transform .2s}nav.hide~#fab{bottom:calc(22px + env(safe-area-inset-bottom))}button.primary:active,#fab:active{background:#41484b;color:#fff;transform:scale(.97);transition-duration:.07s}button.primary{transition:background .2s,color .2s,transform .2s}body{padding-bottom:150px}#chart svg{width:100%;height:100px} @media(prefers-reduced-motion:reduce){nav,#fab,button.primary{transition:none}}#fab{display:grid;place-items:center;padding:0;margin:0;line-height:1}#fab svg{width:28px;height:28px} .paused{color:#d3b980}#splash{position:fixed;inset:0;z-index:100;background:#111315;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;opacity:1;transition:opacity .22s ease}#splash.fade{opacity:0;pointer-events:none}#splash strong{font-size:36px;letter-spacing:.16em;color:#a8d9b9}#splash small{font-size:14px}#splash i{width:40px;height:3px;border-radius:4px;background:#a8d9b9}.allocation-detail{display:block;margin-top:4px;color:#a8d9b9}.weight-label{flex:1}@media(prefers-reduced-motion:reduce){#splash{transition:none}}</style></head><body><div id="splash" role="status" aria-label="Opening Balance"><strong>Balance.</strong><small>Saving money shouldn’t cost you money.</small><i></i></div><h1>Balance<span class=muted>.</span></h1><small>PERSONAL V4.2</small><nav><button data-tab=home class=active>Home</button><button data-tab=plan>Budget</button><button data-tab=activity>Activity</button><button data-tab=settings>Settings</button></nav><main id=home><section><small>Saved toward goals</small><div class=big id=total></div><small id=income></small><div id=chart></div></section><h2>Your goals</h2><div id=goals></div><button class=outline id=addgoal>＋ Add a goal</button><h2>Money left in each budget</h2><div id=budgets></div></main><main id=plan hidden><h2>Split your paycheck</h2><small>Enter what you’d put in each category from a typical paycheck. If a check is bigger or smaller, Balance keeps the same split. Enter $0 to skip a category.</small><div id=weights></div><button id=saveplan class=primary>Save budget</button><button id=addreserve class=outline>＋ Add a budget</button><div id=debts></div></main><main id=settings hidden><h2>Settings</h2><label for=weeklyIncome>Usual weekly take-home pay ($)</label><input id=weeklyIncome type=number min=0 step=.01 value=0><small>Only used to estimate when you’ll reach your goals.</small><label for=eta>Show goal timing in</label><select id=eta><option value=weeks>Weeks</option><option value=months>Months</option></select><label><input id=showchart type=checkbox style="width:auto"> Show savings chart</label><button id=export>Export backup</button><small>Keep the backup private. It contains your budget and activity.</small><label for=restore>Restore a Balance backup</label><input id=restore type=file accept=application/json><small id=status role=status aria-live=polite></small></main><main id=activity hidden><h2>Activity</h2><button id=expense class=primary>Record spending or debt payment</button><div id=history></div></main><button id=fab aria-label="Add paycheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><dialog id=modal><div class=row><h2 id=mtitle></h2><button id=close aria-label=Close>✕</button></div><form id=form></form></dialog><script>
+<!doctype html><html><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B9udOmj3qf2ao0EEBf1VmPOuRZYGhk8NaRM/7qKPOTI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Balance 4.5</title><style>*{box-sizing:border-box}body{background:#111315;color:#eee;font:16px -apple-system,BlinkMacSystemFont,sans-serif;margin:auto;max-width:600px;padding:24px 20px 120px}h1{letter-spacing:-2px;margin:0}h2{font-size:20px}small,label{color:#aab5af}section,.tile{background:#202428;border-radius:18px;padding:18px;margin:12px 0}button,input,select{font:inherit;border-radius:12px;padding:12px;border:1px solid #41484b;color:inherit;background:#30363a;width:100%;margin:5px 0}button{cursor:pointer}button.primary,#fab{background:#a8d9b9;color:#102018;font-weight:700;border:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row input{width:105px}.row button{width:auto}progress{width:100%;accent-color:#a8d9b9;height:8px}nav{display:flex;gap:8px;margin:24px 0}nav button.active{background:#a8d9b9;color:#102018}#fab{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:max(22px,calc((100vw - 560px)/2));width:60px;height:60px;border-radius:50%;font-size:32px;box-shadow:0 5px 25px #0008}dialog{background:#202428;color:#eee;border:1px solid #41484b;border-radius:22px;width:min(92vw,480px);max-height:85vh;overflow:auto;padding:22px}dialog::backdrop{background:#000a}.big{font-size:40px;letter-spacing:-1.5px;margin:8px 0;color:#a8d9b9}.muted{color:#a8d9b9}.outline{background:transparent;border:1px dashed #69766e} [hidden]{display:none!important}nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,600px);margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#111315ed;backdrop-filter:blur(16px);transition:transform .24s ease;gap:5px}nav button{font-size:13px;padding:12px 4px}nav.hide{transform:translate(-50%,110%)}#fab{bottom:calc(82px + env(safe-area-inset-bottom));z-index:6;transition:bottom .24s ease,background .2s,color .2s,transform .2s}nav.hide~#fab{bottom:calc(22px + env(safe-area-inset-bottom))}button.primary:active,#fab:active{background:#41484b;color:#fff;transform:scale(.97);transition-duration:.07s}button.primary{transition:background .2s,color .2s,transform .2s}body{padding-bottom:150px}#chart svg{width:100%;height:100px} @media(prefers-reduced-motion:reduce){nav,#fab,button.primary{transition:none}}#fab{display:grid;place-items:center;padding:0;margin:0;line-height:1}#fab svg{width:28px;height:28px} .paused{color:#d3b980}#splash{position:fixed;inset:0;z-index:100;background:#111315;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;opacity:1;transition:opacity .22s ease}#splash.fade{opacity:0;pointer-events:none}#splash strong{font-size:36px;letter-spacing:.16em;color:#a8d9b9}#splash small{font-size:14px}#splash i{width:40px;height:3px;border-radius:4px;background:#a8d9b9}.allocation-detail{display:block;margin-top:4px;color:#a8d9b9}.weight-label{flex:1}@media(prefers-reduced-motion:reduce){#splash{transition:none}}</style></head><body><div id="splash" role="status" aria-label="Opening Balance"><strong>Balance.</strong><small>Saving money shouldn’t cost you money.</small><i></i></div><h1>Balance<span class=muted>.</span></h1><small>PERSONAL V4.2</small><nav><button data-tab=home class=active>Home</button><button data-tab=plan>Budget</button><button data-tab=activity>Activity</button><button data-tab=settings>Settings</button></nav><main id=home><section><small>Saved toward goals</small><div class=big id=total></div><small id=income></small><div id=chart></div></section><h2>Your goals</h2><div id=goals></div><button class=outline id=addgoal>＋ Add a goal</button><h2>Money left in each budget</h2><div id=budgets></div></main><main id=plan hidden><h2>Split your paycheck</h2><small>Enter what you’d put in each category from a typical paycheck. If a check is bigger or smaller, Balance keeps the same split. Enter $0 to skip a category.</small><div id=weights></div><button id=saveplan class=primary>Save budget</button><button id=addreserve class=outline>＋ Add a budget</button><div id=debts></div></main><main id=settings hidden><h2>Settings</h2><label for=weeklyIncome>Usual weekly take-home pay ($)</label><input id=weeklyIncome type=number min=0 step=.01 value=0><small>Only used to estimate when you’ll reach your goals.</small><label for=eta>Show goal timing in</label><select id=eta><option value=weeks>Weeks</option><option value=months>Months</option></select><label><input id=showchart type=checkbox style="width:auto"> Show savings chart</label><section aria-labelledby="backupTitle"><h3 id="backupTitle">Back up or move Balance</h3><p class="muted">Moving to a new link or device? Download a backup here, then open it in Balance at the new location.</p><button id="export">Download backup</button><p><small>The backup can be read by anyone who has it. Keep it private.</small></p><label for="restore">Preview a backup</label><input id="restore" type="file" accept=".json,application/json"><div id="backupPreview" class="tile" hidden><strong>Ready to restore</strong><p id="backupSummary"></p><p class="muted">Restoring replaces the budgets and activity saved in this copy of Balance. Download a backup first if you want to keep them.</p><div class="row"><button id="cancelRestore">Cancel</button><button id="applyRestore" class="primary">Replace with backup</button></div></div><small id="backupStatus" role="status" aria-live="polite"></small></section><small id=status role=status aria-live=polite></small></main><main id=activity hidden><h2>Activity</h2><button id=expense class=primary>Record spending or debt payment</button><div id=history></div></main><button id=fab aria-label="Add paycheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><dialog id=modal><div class=row><h2 id=mtitle></h2><button id=close aria-label=Close>✕</button></div><form id=form></form></dialog><script>
 const $=id=>document.getElementById(id), money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format, uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2), day=()=>new Date().toISOString().slice(0,10), esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=()=>({version:2,debt:null,cats:[
   {id:'starter-bills',name:'Bills',weight:50,target:null},
@@ -59,7 +59,7 @@ window.addEventListener('scroll',()=>{
     scrollFrame=0;
     const y=Math.max(0,scrollY);
     if(Math.abs(y-lastY)<8)return;
-    nav.classList.toggle('hide',y>60&&y>lastY);lastY=y;
+    nav.classList.toggle('hide',currentTab!=='settings'&&y>60&&y>lastY);lastY=y;
   });
 },{passive:true});
 tabs.forEach(b=>b.onclick=()=>{
@@ -69,7 +69,18 @@ tabs.forEach(b=>b.onclick=()=>{
   window.scrollTo(0,0);lastY=0;
   nav.classList.remove('hide');
   tabs.forEach(x=>x.classList.toggle('active',x===b));
-});$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='balance-v2-backup.json';a.click()};const maxBackupBytes=16*1024*1024;
+});
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='balance-backup-'+day()+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+};
+const maxBackupBytes=16*1024*1024;
 const backupObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const backupText=x=>typeof x==='string';
 const backupMoney=(x,min=0)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=1e10;
@@ -120,37 +131,53 @@ function validateBackup(raw){
   init(restored);
   return restored;
 }
+let pendingBackup=null;
+function clearBackupPreview(){
+  pendingBackup=null;
+  $('backupPreview').hidden=true;
+  $('backupSummary').textContent='';
+}
 $('restore').onchange=async()=>{
-  const input=$('restore'), file=input.files[0], status=$('status');
+  const input=$('restore'), file=input.files[0], status=$('backupStatus');
+  clearBackupPreview();
   if(!file)return;
   input.disabled=true;
+  status.textContent='Reading backup…';
   try{
-    let restored;
-    try{
-      checkBackup(file.size>0&&file.size<=maxBackupBytes);
-      restored=validateBackup(JSON.parse(await file.text()));
-    }catch{
-      status.textContent='This isn’t a supported Balance backup. Your data was not changed.';
-      return;
-    }
-    if(!confirm('Replace this device’s current budgets and activity with this backup?')){
-      status.textContent='Restore canceled. Your data was not changed.';
-      return;
-    }
-    try{
-      // Commit the complete replacement before updating the live app state.
-      localStorage.setItem('balance-v2',JSON.stringify(restored));
-    }catch{
-      status.textContent='Couldn’t save the backup on this device. Your data was not changed.';
-      return;
-    }
-    s=restored;render();
-    status.textContent='Backup restored on this device.';
+    checkBackup(file.size>0&&file.size<=maxBackupBytes);
+    const candidate=validateBackup(JSON.parse(await file.text()));
+    const categories=candidate.cats.filter(c=>c.id!=='unallocated'&&!c.archived).length;
+    const count=candidate.tx.length;
+    $('backupSummary').textContent=categories+' active '+(categories===1?'category':'categories')+' · '+count+' activity '+(count===1?'entry':'entries');
+    pendingBackup=candidate;
+    $('backupPreview').hidden=false;
+    status.textContent='Backup preview ready. Nothing has changed yet.';
+  }catch{
+    status.textContent='This isn’t a supported Balance backup. Your data was not changed.';
   }finally{
     input.value='';
     input.disabled=false;
   }
-};renderCurrentTab();
+};
+$('cancelRestore').onclick=()=>{
+  clearBackupPreview();
+  $('backupStatus').textContent='Restore canceled. Your data was not changed.';
+  $('restore').focus();
+};
+$('applyRestore').onclick=()=>{
+  if(!pendingBackup)return;
+  try{
+    localStorage.setItem('balance-v2',JSON.stringify(pendingBackup));
+  }catch{
+    $('backupStatus').textContent='Couldn’t save this backup. Your data was not changed.';
+    return;
+  }
+  s=pendingBackup;
+  clearBackupPreview();
+  render();
+  $('backupStatus').textContent='Backup restored in this copy of Balance.';
+};
+renderCurrentTab();
 $('status').textContent='Changes are saved on this device. Balance does not move money.';
 const splash=$('splash');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)splash.remove();
